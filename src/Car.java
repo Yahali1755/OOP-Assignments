@@ -1,26 +1,28 @@
 /**
  * Car.
  *
- * @author [Author Name]
- * © [YYYY]
+ * @author Yahali Mashiach
+ * ID: 214007346
  */
 public class Car extends Vehicle {
+    private static final int CAR_SIZE = 2;
 
     /**
-     * Construct a Car with the given license plate.
+     * Construct a Car.
      *
-     * @param licensePlate license plate
+     * @param licensePlate license plate string
      */
     public Car(String licensePlate) {
+        super(CAR_SIZE, licensePlate);
     }
 
+    /**
+     * Return the vehicle size.
+     *
+     * @return vehicle size
+     */
     @Override
     public int getSize() {
-        return 0;
-    }
-
-    @Override
-    public String getLicensePlate() {
-        return null;
+        return CAR_SIZE;
     }
 }

@@ -3,8 +3,8 @@ import java.util.Collection;
 /**
  * ParkingStrategy.
  *
- * @author [Author Name]
- * © [YYYY]
+ * @author Yahali Mashiach
+ * ID: 214007346
  */
 public interface ParkingStrategy {
     /**
