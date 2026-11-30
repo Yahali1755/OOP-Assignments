@@ -1,8 +1,8 @@
 /**
  * Truck.
  *
- * @author [Author Name]
- * © [YYYY]
+ * @author Yahali Mashiach
+ * ID: 214007346
  */
 public class Truck extends Vehicle {
     private static final int TRUCK_SIZE = 3;
@@ -24,15 +24,5 @@ public class Truck extends Vehicle {
     @Override
     public int getSize() {
         return TRUCK_SIZE;
-    }
-
-    /**
-     * Return the license plate string.
-     *
-     * @return license plate
-     */
-    @Override
-    public String getLicensePlate() {
-        return super.licensePlate;
     }
 }

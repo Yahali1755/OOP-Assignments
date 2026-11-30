@@ -49,29 +49,44 @@ public class ParkingLot {
      * @return `true` if successful, `false` otherwise
      */
     public boolean parkVehicle(Vehicle v) {
-        ParkingSpot bestSpot = null;
+        ParkingSpot bestMinimumSizedSpot = null;
+        ParkingFloor bestFloor = null;
 
         for (ParkingFloor floor : this.floors) {
             for (ParkingSpot spot : floor.getSpots()) {
+                boolean isBetterSpot = false;
+
                 // Check if spot is empty and vehicle fits
                 if (!spot.isOccupied() && v.getSize() <= spot.getMaxVehicleSize()) {
-                    boolean isBetterSpot = bestSpot == null || spot.getMaxVehicleSize() < bestSpot.getMaxVehicleSize();
-
-                    if (isBetterSpot) {
-                        bestSpot = spot;
+                // If we don't have a spot yet, or the new one is strictly smaller in size
+                    if (bestMinimumSizedSpot == null
+                        || spot.getMaxVehicleSize() < bestMinimumSizedSpot.getMaxVehicleSize()) {
+                        isBetterSpot = true;
+                    } else if (spot.getMaxVehicleSize() == bestMinimumSizedSpot.getMaxVehicleSize()) {
+                        // if there's an exact tie in spot size, use the floor and spot id to compare
+                        if (floor.getFloorNumber() < bestFloor.getFloorNumber()
+                        || (floor.getFloorNumber() == bestFloor.getFloorNumber()
+                            && spot.getSpotId() < bestMinimumSizedSpot.getSpotId())) {
+                            isBetterSpot = true;
+                        }
                     }
+                }
+
+                if (isBetterSpot) {
+                    bestMinimumSizedSpot = spot;
+                    bestFloor = floor;
                 }
             }
         }
 
         // If a valid spot was found, park the vehicle
-        if (bestSpot != null) {
-            bestSpot.setOccupied(true);
+        if (bestMinimumSizedSpot != null) {
+            bestMinimumSizedSpot.setOccupied(true);
 
             // Park the vehicle
-            bestSpot.setParkedVehicle(v);
+            bestMinimumSizedSpot.setParkedVehicle(v);
             // Add to active records linked list
-            this.activeRecords.add(bestSpot);
+            this.activeRecords.add(bestMinimumSizedSpot);
 
             return true;
         }
@@ -84,8 +99,8 @@ public class ParkingLot {
      * Unpark the vehicle associated with the given license plate.
      * Return the calculated parking fee, or `-1` if not found.
      *
-     * @param licensePlate   license plate of the vehicle to unpark
-     * @param durationInMinutes duration the vehicle was parked
+     * @param licensePlate license plate string of the vehicle to unpark
+     * @param durationInMinutes duration in minutes the vehicle was parked
      * @return parking fee, or `-1` if not found
      */
     public int unparkVehicle(String licensePlate, int durationInMinutes) {

@@ -8,8 +8,8 @@ public abstract class Vehicle {
     /**
      * attributes.
      */
-    protected String licensePlate;
-    protected int size;
+    private String licensePlate;
+    private int size;
 
     /**
      * Construct a new vehicle.
@@ -33,5 +33,7 @@ public abstract class Vehicle {
      *
      * @return license plate
      */
-    public abstract String getLicensePlate();
+    public String getLicensePlate() {
+        return this.licensePlate;
+    }
 }

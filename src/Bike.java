@@ -28,14 +28,4 @@ public class Bike extends Vehicle {
     public int getSize() {
         return BIKE_SIZE;
     }
-
-    /**
-     * Return the license plate string.
-     *
-     * @return license plate
-     */
-    @Override
-    public String getLicensePlate() {
-        return super.licensePlate;
-    }
 }
