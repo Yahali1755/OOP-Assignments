@@ -1,11 +1,26 @@
 /**
  * Vehicle.
  *
- * @author [Author Name]
- * © [YYYY]
+ * @author Yahali Mashiach
+ * ID: 214007346
  */
 public abstract class Vehicle {
+    /**
+     * attributes.
+     */
+    private String licensePlate;
+    private int size;
 
+    /**
+     * Construct a new vehicle.
+     *
+     * @param size vehicle size
+     * @param licensePlate license plate string
+     */
+    public Vehicle(int size, String licensePlate) {
+        this.size = size;
+        this.licensePlate = licensePlate;
+    }
     /**
      * Return the vehicle size.
      *
@@ -18,5 +33,7 @@ public abstract class Vehicle {
      *
      * @return license plate
      */
-    public abstract String getLicensePlate();
+    public String getLicensePlate() {
+        return this.licensePlate;
+    }
 }
