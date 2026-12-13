@@ -3,8 +3,8 @@
  *
  * <p>Observer notified of events from a {@link ParkingLot}.
  *
- * @author [Author Name]
- * © [YYYY]
+ * @author Yahali Mashiach
+ * ID: 214007346
  */
 public interface ParkingLotListener {
     /**
