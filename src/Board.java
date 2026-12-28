@@ -7,8 +7,8 @@ import java.util.List;
  * {@link AbstractBoard} ({@code getSize()} and {@code entities()} are
  * provided); implement {@link #getDestination(int)}.
  *
- * @author [Author Name]
- * © [YYYY]
+ * @author Yahali Mashiach ID 214007346
+ * © 2026
  */
 public class Board extends AbstractBoard {
     /**
@@ -32,6 +32,13 @@ public class Board extends AbstractBoard {
      */
     @Override
     public int getDestination(int cell) {
-        return 0;
+        // Iterate through entities, if there is an entity in the cell return its end.
+        for (BoardEntity entity : entities()) {
+            if (entity.getStart() == cell) {
+                return entity.getEnd();
+            }
+        }
+
+        return cell;
     }
 }

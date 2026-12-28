@@ -1,8 +1,8 @@
 /**
  * Snake — slides a player down from start to end (start &gt; end).
  *
- * @author [Author Name]
- * © [YYYY]
+ * @author Yahali Mashiach ID 214007346
+ * © 2026
  */
 public class Snake extends BoardEntity {
     /**
@@ -16,5 +16,9 @@ public class Snake extends BoardEntity {
      */
     public Snake(int start, int end) {
         super(start, end);
+
+        if (start <= end) {
+            throw new IllegalArgumentException("start must be greater than end.");
+        }
     }
 }

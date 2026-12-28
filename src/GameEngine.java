@@ -6,8 +6,8 @@ import java.util.List;
  * <p>The turn loop, history and file I/O are provided by
  * {@link AbstractGameEngine}; the board is available via {@code getBoard()}.
  *
- * @author [Author Name]
- * © [YYYY]
+ * @author Yahali Mashiach ID 214007346
+ * © 2026
  */
 public class GameEngine extends AbstractGameEngine {
     /**
@@ -33,7 +33,7 @@ public class GameEngine extends AbstractGameEngine {
      */
     @Override
     public boolean isOvershoot(int currentPosition, int rollValue) {
-        return false;
+        return currentPosition + rollValue > getBoard().getSize();
     }
 
     /**
@@ -45,11 +45,15 @@ public class GameEngine extends AbstractGameEngine {
      *
      * @param currentPosition the player's current position
      * @param rollValue       the dice roll
-     * @return the resulting board position
+     * @return if overshoot, return current position. Otherwise, return the destination of the new position.
      */
     @Override
     public int applyRoll(int currentPosition, int rollValue) {
-        return 0;
+        if (isOvershoot(currentPosition, rollValue)) {
+            return currentPosition;
+        }
+
+        return getBoard().getDestination(currentPosition + rollValue);
     }
 
     /**
@@ -63,6 +67,6 @@ public class GameEngine extends AbstractGameEngine {
      */
     @Override
     public boolean isWinningPosition(int position) {
-        return false;
+        return position == getBoard().getSize();
     }
 }

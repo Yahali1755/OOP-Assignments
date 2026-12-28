@@ -4,8 +4,8 @@
  * <p>The name, position and their getters are provided by {@link AbstractPlayer};
  * implement {@link #moveTo(int)} so it returns a new instance.
  *
- * @author [Author Name]
- * © [YYYY]
+ * @author Yahali Mashiach ID 214007346
+ * © 2026
  */
 public class Player extends AbstractPlayer {
     /**
@@ -32,6 +32,6 @@ public class Player extends AbstractPlayer {
      */
     @Override
     public Player moveTo(int newPosition) {
-        return null;
+        return new Player(getName(), newPosition);
     }
 }
